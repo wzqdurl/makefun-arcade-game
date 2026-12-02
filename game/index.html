@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NOVA DRIFT — bend your shots around the star</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #03060f; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+    background: #050914;
+    cursor: crosshair;
+  }
+  #fallback {
+    display: none;
+    color: #e8f4ff;
+    font: 16px 'Courier New', monospace;
+    text-align: center;
+    padding: 2em;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<p id="fallback">NOVA DRIFT needs a browser with canvas support. Please try a current desktop browser.</p>
+<script>
+  // Guard: if this browser cannot draw the game at all, say so plainly
+  // instead of loading the game into a dead page.
+  (function () {
+    var ok = false;
+    try {
+      var probe = document.createElement('canvas');
+      ok = !!(probe.getContext && probe.getContext('2d'));
+    } catch (e) { ok = false; }
+    if (!ok) {
+      document.getElementById('game').style.display = 'none';
+      document.getElementById('fallback').style.display = 'block';
+    }
+  })();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
